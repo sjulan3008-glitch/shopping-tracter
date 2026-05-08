@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6C63FF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="쇼핑기록" />
+  <meta name="description" content="온라인 쇼핑 구매 기록을 간편하게 관리하세요" />
+  <title>나의 쇼핑 기록</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Firebase CDN (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <div id="app">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-icon">🛍️</div>
+        <div class="header-title">
+          <h1>나의 쇼핑 기록</h1>
+          <p>온라인 구매 내역 관리</p>
+        </div>
+        <div class="sync-indicator" id="sync-indicator" title="동기화 상태"></div>
+      </div>
+    </header>
+
+    <!-- Month Navigation -->
+    <div class="section-label">기간 선택</div>
+    <div class="month-filter">
+      <button class="month-nav-btn" id="btn-prev-month" aria-label="이전 달">‹</button>
+      <div class="month-display" id="month-display">2025년 5월</div>
+      <button class="month-nav-btn" id="btn-next-month" aria-label="다음 달">›</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="section-label">월별 통계</div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">이달 총 구매액</div>
+          <div class="stat-value" id="stat-total">0원</div>
+        </div>
+        <div class="stat-badge" id="stat-count">0건</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">현금</div>
+        <div class="stat-value" id="stat-cash">0원</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">카드</div>
+        <div class="stat-value" id="stat-card">0원</div>
+      </div>
+    </div>
+
+    <!-- Add Button -->
+    <div class="fab-container">
+      <button class="btn-add-toggle" id="btn-add-toggle">
+        <span>구매 추가</span>
+      </button>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="form-panel hidden" id="form-panel">
+      <div class="form-header">
+        <span id="form-header-label">➕  새 구매 기록 추가</span>
+      </div>
+      <div class="form-body">
+        <div class="form-group">
+          <label for="f-name">상품명</label>
+          <input type="text" id="f-name" placeholder="상품명 입력" autocomplete="off" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-date">날짜</label>
+            <input type="date" id="f-date" />
+          </div>
+          <div class="form-group">
+            <label for="f-store">구매처</label>
+            <select id="f-store"></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="f-price">가격 (원)</label>
+          <input type="text" id="f-price" placeholder="0" inputmode="numeric" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label>결제 수단</label>
+          <div class="payment-toggle">
+            <label>
+              <input type="radio" name="payment" id="f-payment-card" value="card" checked />
+              <div class="toggle-btn">💳 카드</div>
+            </label>
+            <label>
+              <input type="radio" name="payment" id="f-payment-cash" value="cash" />
+              <div class="toggle-btn">💵 현금</div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-cancel" id="btn-cancel">취소</button>
+        <button class="btn-save" id="btn-save">저장하기</button>
+      </div>
+    </div>
+
+    <!-- Purchase List -->
+    <div class="section-label">구매 목록</div>
+    <div class="list-container" id="purchase-list">
+      <div class="empty-state">
+        <div class="empty-icon">🛍️</div>
+        <p>이 달의 구매 기록이 없습니다</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
